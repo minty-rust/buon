@@ -48,6 +48,7 @@ describe('insights', () => {
     expect(stats.costPerWear.map(entry => [entry.id, entry.cost])).toEqual([['tee', 20], ['shirt', 30]])
     expect(ids(stats.neverWorn)).toEqual(['jeans', 'new'])
     expect(stats.monthly).toEqual([{ month: '2026-11', count: 2 }, { month: '2026-08', count: 1 }])
+    expect(ids(insights(items, [wear('shirt', '2026-11-30'), wear('tee', '2026-08-01')], 1).costPerWear)).toEqual(['tee'])
   })
 })
 

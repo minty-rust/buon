@@ -12,7 +12,7 @@ export function insights(items: ItemSummary[], wears: Wear[], listSize = 5) {
     wornCount: worn.length,
     mostWorn: worn.slice(0, listSize),
     leastWorn: worn.slice().reverse().slice(0, listSize),
-    costPerWear: worn.filter(item => item.cost !== undefined).sort((left, right) => left.cost! - right.cost!),
+    costPerWear: worn.filter(item => item.cost !== undefined).sort((left, right) => left.cost! - right.cost!).slice(0, listSize),
     neverWorn: items.filter(item => item.count === 0),
     /** Newest month first. */
     monthly: [...months.entries()].sort(([left], [right]) => right.localeCompare(left))

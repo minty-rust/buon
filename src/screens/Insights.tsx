@@ -7,10 +7,10 @@ export function Insights({ items, wears, onOpen }: { items: ItemSummary[]; wears
   const stats = insights(items, wears)
   const byWears = (item: ItemSummary) => wearLabel(item.count)
   const lists = [
-    { title: 'Most worn', items: stats.mostWorn, label: byWears, empty: 'Log a wear to see your most worn pieces.' },
-    { title: 'Least worn', items: stats.leastWorn, label: byWears, empty: 'Log a wear to see your least worn pieces.' },
-    { title: 'Cost per wear', items: stats.costPerWear, label: (item: ItemSummary) => formatMoney(item.cost!), empty: 'Add a price and log a wear to see cost per wear.' },
-    { title: 'Never worn', items: stats.neverWorn, label: byWears, empty: 'No unworn pieces.' },
+    { title: 'Most loved', subtitle: 'Most worn', items: stats.mostWorn, label: byWears, empty: 'Log a wear to see the pieces you love most.' },
+    { title: 'Needs some love', subtitle: 'Least worn', items: stats.leastWorn, label: byWears, empty: 'Log a wear to see which pieces need some love.' },
+    { title: 'Best value', subtitle: 'Cost per wear', items: stats.costPerWear, label: (item: ItemSummary) => formatMoney(item.cost!), empty: 'Add a price and log a wear to see your best value pieces.' },
+    { title: 'Waiting for their debut', subtitle: 'Never worn', items: stats.neverWorn, label: byWears, empty: 'Nothing waiting. You’ve worn everything!' },
   ]
   const maxWears = Math.max(1, ...stats.monthly.map(month => month.count))
 
@@ -18,7 +18,10 @@ export function Insights({ items, wears, onOpen }: { items: ItemSummary[]; wears
     <Heading title="Insights" />
     <p className="intro">{wearLabel(wears.length)} across {pieceLabel(stats.wornCount)}</p>
     <div className="insights-grid">
-      {lists.map(list => <section className="panel" key={list.title}><h2>{list.title}</h2><ItemList {...list} onOpen={onOpen} /></section>)}
+      {lists.map(({ title, subtitle, ...list }) => <section className="panel" key={title}>
+        <h2>{title}</h2><span className="panel-subtitle">{subtitle}</span>
+        <ItemList {...list} onOpen={onOpen} />
+      </section>)}
       <section className="panel monthly"><h2>Wears per month</h2>
         {stats.monthly.length ? <ul className="months">{stats.monthly.map(({ month, count }) => <li key={month}>
           <span>{formatMonth(month)}</span>
